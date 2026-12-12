@@ -1,0 +1,86 @@
+[gd_scene load_steps=7 format=3 uid="uid://cu5kgc2pxgunh"]
+
+[ext_resource type="Script" uid="uid://c7pp4umrnc5nl" path="res://scripts/dialogue_ui_3.gd" id="1_v61xp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sd3we"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qfxqs"]
+content_margin_left = 40.0
+content_margin_top = 60.0
+content_margin_right = 40.0
+
+[sub_resource type="FontFile" id="FontFile_u3o7y"]
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[sub_resource type="Theme" id="Theme_jx1sv"]
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 16
+Label/styles/focus = SubResource("StyleBoxFlat_sd3we")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_qfxqs")
+RichTextLabel/colors/table_border = Color(0, 0, 0, 0)
+RichTextLabel/font_sizes/normal_font_size = 16
+RichTextLabel/fonts/bold_font = SubResource("FontFile_u3o7y")
+RichTextLabel/icons/horizontal_rule = null
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_x0h1o"]
+
+[node name="DialogueUI3" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_jx1sv")
+script = ExtResource("1_v61xp")
+
+[node name="DialogueBox" type="PanelContainer" parent="."]
+material = SubResource("CanvasItemMaterial_x0h1o")
+layout_mode = 0
+offset_left = 92.0
+offset_top = 393.0
+offset_right = 1061.0
+offset_bottom = 652.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DialogueBox"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(180, 100)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Polygon2D" type="Polygon2D" parent="Control"]
+polygon = PackedVector2Array(0, 0, 40, 20, 0, 40)
+
+[node name="Control2" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Polygon2D" type="Polygon2D" parent="Control2"]
+position = Vector2(811, 342)
+polygon = PackedVector2Array(0, 0, 250, 0, 250, 50, 0, 50)
+
+[node name="Label" type="Label" parent="Control2"]
+layout_mode = 0
+offset_left = 832.0
+offset_top = 355.0
+offset_right = 1038.0
+offset_bottom = 378.0
+text = "Fan #670000000"
+horizontal_alignment = 1

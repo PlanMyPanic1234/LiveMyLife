@@ -1,0 +1,61 @@
+[gd_scene load_steps=5 format=3 uid="uid://qbwpwcqp0dr6"]
+
+[ext_resource type="Texture2D" uid="uid://drd2pq3bengqh" path="res://assets/images/platformbg.png" id="1_iblaa"]
+[ext_resource type="FontFile" uid="uid://cer28hfjjym20" path="res://assets/fonts/CutePixel.ttf" id="1_ibln8"]
+[ext_resource type="Script" uid="uid://cowima84nren7" path="res://scripts/you_win.gd" id="2_4bphb"]
+
+[sub_resource type="Theme" id="Theme_4bphb"]
+Button/font_sizes/font_size = 25
+Button/fonts/font = ExtResource("1_ibln8")
+Label/colors/font_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+Label/font_sizes/font_size = 100
+Label/fonts/font = ExtResource("1_ibln8")
+
+[node name="you_win" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_4bphb")
+script = ExtResource("2_4bphb")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -577.0
+offset_top = -330.0
+offset_right = 582.0
+offset_bottom = 494.0
+texture = ExtResource("1_iblaa")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = -226.0
+offset_top = -48.0
+offset_right = 227.0
+offset_bottom = 52.0
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="running" type="Button" parent="."]
+layout_mode = 0
+offset_left = -275.0
+offset_top = 58.0
+offset_right = 272.0
+offset_bottom = 96.0
+text = "restart from beginning of running away sequence"
+
+[node name="very" type="Button" parent="."]
+layout_mode = 0
+offset_left = -178.0
+offset_top = 113.0
+offset_right = 178.0
+offset_bottom = 151.0
+text = "restart from very beginning"
+
+[connection signal="pressed" from="running" to="." method="_on_running_pressed"]
+[connection signal="pressed" from="very" to="." method="_on_very_pressed"]

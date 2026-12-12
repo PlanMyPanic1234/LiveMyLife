@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://bsbowhyab0k6q"]
+
+[ext_resource type="FontFile" uid="uid://cer28hfjjym20" path="res://assets/fonts/CutePixel.ttf" id="1_qk8dk"]
+[ext_resource type="Script" uid="uid://c2tyg3ssnphg4" path="res://scripts/you_died.gd" id="2_cl810"]
+[ext_resource type="Texture2D" uid="uid://drd2pq3bengqh" path="res://assets/images/platformbg.png" id="2_k4bmk"]
+
+[sub_resource type="Theme" id="Theme_cl810"]
+Button/font_sizes/font_size = 25
+Button/fonts/font = ExtResource("1_qk8dk")
+Label/colors/font_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+Label/font_sizes/font_size = 100
+Label/fonts/font = ExtResource("1_qk8dk")
+RichTextLabel/colors/default_color = Color(0.24705882, 0.24705882, 0.24705882, 1)
+RichTextLabel/font_sizes/normal_font_size = 25
+RichTextLabel/fonts/normal_font = ExtResource("1_qk8dk")
+RichTextLabel/icons/horizontal_rule = null
+
+[node name="YouDied" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_cl810")
+script = ExtResource("2_cl810")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -7.0
+offset_top = -26.0
+offset_right = 1152.0
+offset_bottom = 798.0
+texture = ExtResource("2_k4bmk")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 374.0
+offset_top = 218.0
+offset_right = 827.0
+offset_bottom = 318.0
+text = "You Died :("
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 293.0
+offset_top = 330.0
+offset_right = 863.0
+offset_bottom = 387.0
+bbcode_enabled = true
+text = "[center]Your last words were: Jeez, if they were going to mob me, the least that they could do is stop screaming"
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 439.0
+offset_top = 417.0
+offset_right = 703.0
+offset_bottom = 455.0
+text = "restart"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
